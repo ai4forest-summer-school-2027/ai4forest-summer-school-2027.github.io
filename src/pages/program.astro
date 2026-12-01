@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Timetable from '../components/Timetable.astro';
+import { site, topics } from '../data/site';
+---
+
+<Base title="Program" intro={`Five days, Monday to Friday, ${site.dates}.`}>
+  <Section title="Schedule" id="schedule">
+    <p class="mb-8 max-w-2xl text-ink-soft">
+      The detailed schedule will be published soon.
+    </p>
+    <Timetable />
+  </Section>
+
+  <Section title="Topics" id="topics">
+    <ol class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+      {
+        topics.map((t, i) => (
+          <li class="flex gap-4">
+            <span class="font-display text-sm font-bold text-forest-700 tabular-nums">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-lg leading-snug font-bold">{t.title}</h3>
+              <p class="mt-1 text-ink-soft">{t.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+</Base>

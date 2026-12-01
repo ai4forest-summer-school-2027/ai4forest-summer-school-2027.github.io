@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { Speaker } from '../data/speakers';
+
+interface Props {
+  speaker?: Speaker; // omitted = "to be announced" placeholder
+}
+
+const { speaker } = Astro.props;
+// Never upscale: only request widths the original photo can provide.
+const photoWidths = speaker?.photo
+  ? [240, 480].filter((w) => w <= speaker.photo!.width).concat(speaker.photo.width < 480 ? [speaker.photo.width] : [])
+  : [];
+---
+
+<article>
+  <div class="aspect-square overflow-hidden bg-mint-200">
+    {
+      speaker?.photo ? (
+        <Image
+          src={speaker.photo}
+          alt={`Portrait of ${speaker.name}`}
+          widths={photoWidths}
+          sizes="(min-width: 768px) 240px, 50vw"
+          class="h-full w-full object-cover object-[center_25%]"
+        />
+      ) : (
+        <svg viewBox="0 0 100 100" class="h-full w-full text-forest-700/25" aria-hidden="true">
+          <path d="M50 18 28 52h12L24 74h52L60 52h12Z" fill="currentColor" />
+          <rect x="46" y="74" width="8" height="12" fill="currentColor" />
+        </svg>
+      )
+    }
+  </div>
+  <div class="mt-3">
+    {
+      speaker ? (
+        <>
+          <h3 class="text-lg leading-snug font-bold">
+            {speaker.url ? (
+              <a href={speaker.url} class="no-underline hover:underline">
+                {speaker.name}
+              </a>
+            ) : (
+              speaker.name
+            )}
+          </h3>
+          <p class="text-sm text-ink-soft">{speaker.affiliation}</p>
+          {speaker.topic && <p class="mt-1 text-sm text-forest-700">{speaker.topic}</p>}
+        </>
+      ) : (
+        <>
+          <h3 class="text-lg leading-snug font-bold text-ink-soft">To be announced</h3>
+          <p class="text-sm text-ink-soft/70">Invited speaker</p>
+        </>
+      )
+    }
+  </div>
+</article>

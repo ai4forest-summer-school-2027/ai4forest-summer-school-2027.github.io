@@ -1,0 +1,89 @@
+---
+import { DAY_END, DAY_START, schedule, toMinutes, type Block } from '../data/schedule';
+
+const dayStart = toMinutes(DAY_START);
+const dayEnd = toMinutes(DAY_END);
+const span = dayEnd - dayStart;
+
+const hours: string[] = [];
+for (let m = Math.ceil(dayStart / 60) * 60; m <= dayEnd; m += 60) {
+  hours.push(`${String(m / 60).padStart(2, '0')}:00`);
+}
+
+const pct = (time: string) => ((toMinutes(time) - dayStart) / span) * 100;
+const blockStyle = (b: Block) => `top:${pct(b.start)}%;height:${pct(b.end) - pct(b.start)}%`;
+---
+
+<!-- Desktop: week grid with a time axis -->
+<div class="hidden md:block">
+  <div class="grid grid-cols-[3.5rem_repeat(5,minmax(0,1fr))] gap-x-2">
+    <div></div>
+    {
+      schedule.map((day) => (
+        <div class="border-b-2 border-forest-900 pb-2">
+          <p class="font-display font-bold">{day.weekday}</p>
+          <p class="text-sm text-ink-soft">{day.date}</p>
+        </div>
+      ))
+    }
+
+    <!-- time axis -->
+    <div class="relative h-[36rem]">
+      {
+        hours.map((h) => (
+          <span class="absolute right-2 -translate-y-1/2 text-xs text-ink-soft tabular-nums" style={`top:${pct(h)}%`}>
+            {h}
+          </span>
+        ))
+      }
+    </div>
+
+    {
+      schedule.map((day) => (
+        <div class="relative mt-0 h-[36rem]">
+          {hours.map((h) => (
+            <div class="absolute inset-x-0 border-t border-mint-200" style={`top:${pct(h)}%`} />
+          ))}
+          {day.blocks.map((b) => (
+            <div
+              class="absolute inset-x-0 flex flex-col overflow-hidden border-l-4 border-forest-700 bg-mint-100 p-3"
+              style={blockStyle(b)}
+            >
+              <span class="text-xs text-ink-soft tabular-nums">
+                {b.start}–{b.end}
+              </span>
+              <span class="mt-1 font-display font-bold leading-snug">{b.title}</span>
+              {b.speaker && <span class="mt-1 text-sm text-ink-soft">{b.speaker}</span>}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<!-- Mobile: one list per day -->
+<div class="space-y-8 md:hidden">
+  {
+    schedule.map((day) => (
+      <div>
+        <h3 class="border-b-2 border-forest-900 pb-1 text-xl font-bold">
+          {day.weekday} <span class="font-normal text-ink-soft">{day.date}</span>
+        </h3>
+        <ul class="mt-3 space-y-2">
+          {day.blocks.map((b) => (
+            <li class="flex gap-4 border-l-4 border-forest-700 bg-mint-100 p-3">
+              <span class="w-24 shrink-0 text-sm text-ink-soft tabular-nums">
+                {b.start}–{b.end}
+              </span>
+              <span>
+                <span class="font-display font-bold">{b.title}</span>
+                {b.speaker && <span class="block text-sm text-ink-soft">{b.speaker}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

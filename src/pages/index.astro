@@ -1,16 +1,88 @@
 ---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { site, topics } from '../data/site';
+import { speakers, placeholderCount } from '../data/speakers';
+
+const facts = [
+  { label: 'When', value: site.dates },
+  { label: 'Where', value: site.city },
+  { label: 'Apply by', value: `${site.deadlineShort}, 23:59 CET` },
+];
+
+const previewSpeakers = speakers.slice(0, 4);
+const previewPlaceholders = Math.max(0, Math.min(4, placeholderCount) - previewSpeakers.length);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+  <!-- Key facts strip -->
+  <div class="border-b border-mint-200 bg-mint-50">
+    <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 sm:grid-cols-3 md:px-8">
+      {
+        facts.map((f, i) => (
+          <div class:list={['py-6 pr-4', i === facts.length - 1 && 'col-span-2 pt-0 sm:col-span-1 sm:pt-6']}>
+            <dt class="font-display text-xs font-bold tracking-[0.14em] text-forest-700 uppercase">{f.label}</dt>
+            <dd class="mt-1 font-display text-xl font-bold">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <Section title="About" id="about">
+    <div class="prose-forest max-w-2xl text-lg">
+      <p>
+        Forests are central to adapting to climate change and to slowing it. Protecting them needs accurate, up-to-date
+        information on their health and carbon balance, across Europe and worldwide.
+      </p>
+      <p>
+        Satellite, radar and LiDAR data combined with AI now make it possible to map forests down to individual trees
+        and species, at continental scale. This summer school teaches how, from the people building these maps.
+      </p>
+      <p>
+        The school is part of AI4Forest, a French–German research project that brings together
+        experts in AI, applied mathematics, computer science, remote sensing and climate science.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="Topics" id="topics">
+    <ol class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+      {
+        topics.map((t, i) => (
+          <li class="flex gap-4">
+            <span class="font-display text-sm font-bold text-forest-700 tabular-nums">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-lg leading-snug font-bold">{t.title}</h3>
+              <p class="mt-1 text-ink-soft">{t.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <ButtonLink href="/program/" variant="outline" class="mt-8">See the program</ButtonLink>
+  </Section>
+
+  <Section title="Speakers" id="speakers">
+    <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+      {previewSpeakers.map((s) => <SpeakerCard speaker={s} />)}
+      {Array.from({ length: previewPlaceholders }, () => <SpeakerCard />)}
+    </div>
+    <ButtonLink href="/speakers/" variant="outline" class="mt-8">All speakers</ButtonLink>
+  </Section>
+
+  <!-- Closing call to action -->
+  <section class="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-14">
+    <div class="flex flex-col items-start justify-between gap-6 bg-forest-900 p-8 text-white md:flex-row md:items-center md:p-12">
+      <div>
+        <h2 class="text-3xl font-bold md:text-4xl">Join us in Paris</h2>
+        <p class="mt-2 text-mint-100/90">Applications close on {site.deadlineLabel}.</p>
+      </div>
+      <ButtonLink href="/apply/" variant="light" class="text-lg">How to apply</ButtonLink>
+    </div>
+  </section>
+</Base>

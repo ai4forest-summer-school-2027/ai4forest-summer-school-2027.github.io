@@ -1,0 +1,22 @@
+# Decision log
+
+## 2026-11-25
+
+- **Hosting:** GitHub Pages at https://ai4forest-summer-school-2027.github.io/, deployed by Astro's official workflow (`.github/workflows/deploy.yml`) on every push to `main`. The Pages source is set to "GitHub Actions". The first deploy worked.
+- **No `base` path in the Astro config,** because the repo is named `<org>.github.io`.
+- **Stack:** Astro + Tailwind (from the starter), npm.
+- **Planning first:** no website pages yet. We are collecting notes and brainstorming in `notes/` first.
+- **Application:** a large "Apply" button that links to the Google Form, with no embed. Embedded forms work poorly on phones.
+- **Deadline:** 17 January 2027, 23:59 Paris time (CET).
+- **Accommodation and travel:** participants book their own hotel and train or plane. The fee covers the rooms and lunch; other meals are still to be decided. The site will list hotel recommendations.
+- **Content focus:** everything is about trees and forests, following the AI4Forest proposal (see project.md). The summer school is the proposal's "joint teaching activity" for the French–German collaboration.
+
+## 2026-12-01
+
+- **Pages:** five separate pages instead of one long page: Home, Program, Speakers, Apply, Practical info. The Apply button on the home page links to the Apply page; only the Apply page links to the Google Form.
+- **Design:** "A1 · Real forest photo", a recoloured take on MLSS 2027 Okinawa. A full-width misty forest photo (Unsplash) under a flat dark-green tint, Space Grotesk headings, IBM Plex Sans body text, square corners, and sections divided by a thick rule (no rounded cards, gradients or dot patterns). Jan explicitly did not want it to look like a generic AI-made website.
+- **Fonts** are self-hosted through Astro's fonts API, so visitors never contact Google.
+- **Placeholders for now:** the Google Form link is https://www.google.com; the schedule is one "temp blocker" from 09:00 to 17:00 on each day, Mon 10 to Fri 14 May; speakers show "To be announced" cards.
+- **Fonts (replaces Space Grotesk + IBM Plex Sans above):** Archivo Expanded for headings, menu and buttons; Manrope for body text. Archivo is a local variable font file (`src/assets/fonts/`, weight and width axes); Manrope comes through Fontsource. Both are served from the site itself. Rejected: Instrument Serif with italics (looked like a "Claude website"), Fraunces, Bricolage Grotesque, Schibsted Grotesk, Zilla Slab.
+- **Apply page content (from Jan):** who can apply (PhD students and postdocs in forests and remote sensing; basic coding, basic forest knowledge, motivation, fluent English), fee roughly €300–400 covering participation, coffee breaks, lunch and social activities (no profit), and an answer to all applicants by 29 January 2027.
+- **Legal notice & privacy page** (`/legal/`, linked in the footer): the University of Münster as the institution (details from its Impressum), Prof. Dr. Fabian Gieseke as responsible for the content (§ 18 (2) MStV). The privacy part is a draft that the Münster data protection office still needs to check (legal basis, how long application data is kept).

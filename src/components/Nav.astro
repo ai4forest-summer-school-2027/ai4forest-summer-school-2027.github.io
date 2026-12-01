@@ -1,0 +1,67 @@
+---
+import { nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<nav class="sticky top-0 z-40 bg-forest-900 text-mint-200" aria-label="Main">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:px-8">
+    <a href="/" class="stretch-nav font-display text-[15px] leading-none font-bold text-white no-underline">
+      AI4Forest <span class="font-normal text-mint-200">Summer School 2027</span>
+    </a>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      class="-mr-2 p-2 md:hidden"
+      aria-controls="nav-menu"
+      aria-expanded="false"
+    >
+      <span class="sr-only">Menu</span>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2"></path>
+      </svg>
+    </button>
+
+    <ul
+      id="nav-menu"
+      class="absolute inset-x-0 top-14 hidden flex-col border-t border-white/10 bg-forest-900 px-5 pb-4 md:static md:flex md:h-14 md:flex-row md:items-center md:gap-1 md:border-0 md:p-0"
+    >
+      {
+        nav.map(({ href, label }) => {
+          const current = isCurrent(href);
+          const isApply = href === '/apply/';
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={current ? 'page' : undefined}
+                class:list={[
+                  'stretch-nav block font-display text-[15px] no-underline transition-colors',
+                  isApply
+                    ? 'mt-2 bg-mint-100 px-4 py-2 font-bold text-forest-900 hover:bg-white md:mt-0 md:ml-3'
+                    : 'py-3 hover:text-white md:flex md:h-14 md:items-center md:px-3 md:py-0',
+                  current && !isApply && 'text-white shadow-[inset_0_-3px_0_var(--color-mint-100)]',
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const button = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('hidden', open);
+    menu?.classList.toggle('flex', !open);
+  });
+</script>

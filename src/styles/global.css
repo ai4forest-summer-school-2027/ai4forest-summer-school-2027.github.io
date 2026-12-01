@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+/* Design: "A1 · Real forest photo" (chosen 2026-12-01).
+   Fonts: Archivo Expanded (headings) + Manrope (body).
+   Deep greens, square corners, thick rules instead of floating cards. */
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-forest-950: #0b1d14;
+  --color-forest-900: #112b1f;
+  --color-forest-800: #1b4332;
+  --color-forest-700: #2d6a4f;
+  --color-forest-500: #52b788;
+  --color-mint-100: #d8f3dc;
+  --color-mint-200: #cfe1d5;
+  --color-mint-50: #f1f7f2;
+  --color-ink: #14231b;
+  --color-ink-soft: #3b4a41;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem; /* keeps anchors clear of the sticky menu */
+  }
+  body {
+    @apply bg-white font-sans font-medium text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  /* Archivo Expanded for headings and buttons; the menu uses a slightly narrower cut. */
+  h1, h2, h3, h4, .font-display {
+    font-stretch: 125%;
+  }
+  .stretch-nav {
+    font-stretch: 110%;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-700;
+  }
+}
+
+/* Body copy inside pages */
+.prose-forest p,
+.prose-forest ul {
+  @apply mb-4 leading-relaxed text-ink-soft;
+}
+.prose-forest ul {
+  @apply list-disc pl-5;
+}
+.prose-forest a {
+  @apply font-semibold text-forest-700 underline hover:text-forest-900;
+}
+.prose-forest strong {
+  @apply text-ink;
+}

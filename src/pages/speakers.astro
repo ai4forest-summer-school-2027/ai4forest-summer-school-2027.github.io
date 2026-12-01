@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import { speakers, placeholderCount } from '../data/speakers';
+
+const placeholders = Math.max(0, placeholderCount - speakers.length);
+---
+
+<Base title="Speakers" intro="Researchers who build and use forest maps, from satellite to single tree.">
+  <Section title="Invited speakers" id="speakers">
+    {
+      speakers.length === 0 && (
+        <p class="mb-8 max-w-2xl text-ink-soft">The list of invited speakers will be announced soon.</p>
+      )
+    }
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+      {speakers.map((s) => <SpeakerCard speaker={s} />)}
+      {Array.from({ length: placeholders }, () => <SpeakerCard />)}
+    </div>
+  </Section>
+</Base>

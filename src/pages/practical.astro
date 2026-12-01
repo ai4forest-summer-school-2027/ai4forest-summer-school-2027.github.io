@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'What does the fee cover?',
+    a: 'Participation in the summer school, coffee breaks, lunch and social activities. The fee will be roughly €300–400. Accommodation and travel are not included.',
+  },
+  {
+    q: 'Do I need to book my own hotel?',
+    a: 'Yes. Participants book their own hotel. We will list recommendations near the venue on this page.',
+  },
+  {
+    q: 'When is the application deadline?',
+    a: `${site.deadlineLabel}.`,
+  },
+];
+---
+
+<Base title="Practical info" intro="Venue, getting to Paris, where to stay, and answers to common questions.">
+  <Section title="Venue" id="venue">
+    <div class="prose-forest max-w-2xl">
+      <p>
+        <strong>{site.city}, {site.country}.</strong> The exact venue will be announced soon, together with a map and
+        directions.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="Getting there" id="travel">
+    <div class="prose-forest max-w-2xl">
+      <p>
+        Paris is well connected by high-speed train from across France, Germany and neighbouring countries, and by air
+        through Charles de Gaulle (CDG) and Orly (ORY). Within the city, the Métro and RER reach most places quickly.
+      </p>
+      <p>Directions from the stations and airports to the venue will follow once it is confirmed.</p>
+    </div>
+  </Section>
+
+  <Section title="Hotels" id="hotels">
+    <div class="prose-forest max-w-2xl">
+      <p>
+        Participants book their own accommodation. Once the venue is fixed, we will list recommended hotels here, with
+        the price range and the distance or connection to the venue. May is a busy month in Paris, so we suggest
+        booking early.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="FAQ" id="faq">
+    <dl class="max-w-2xl divide-y divide-mint-200 border-y border-mint-200">
+      {
+        faq.map(({ q, a }) => (
+          <div class="py-5">
+            <dt class="font-display text-lg font-bold">{q}</dt>
+            <dd class="mt-1 text-ink-soft">{a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section title="Contact" id="contact">
+    <div class="prose-forest max-w-2xl">
+      {
+        site.contactEmail ? (
+          <p>
+            Questions? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+          </p>
+        ) : (
+          <p>A contact email will be added here soon.</p>
+        )
+      }
+    </div>
+  </Section>
+</Base>

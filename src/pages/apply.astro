@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Apply" intro={`Applications are open until ${site.deadlineShort}.`}>
+  <Section title="Application" id="application">
+    <div class="bg-mint-50 p-6 md:p-8">
+      <p class="font-display text-xs font-bold tracking-[0.14em] text-forest-700 uppercase">Deadline</p>
+      <p class="mt-1 font-display text-2xl font-bold md:text-3xl">{site.deadlineLabel}</p>
+      <p class="mt-3 max-w-xl text-ink-soft">
+        You apply through a short online form. It opens in a new tab.
+      </p>
+      <ButtonLink href={site.applicationFormUrl} external class="mt-6 text-lg">Open the application form</ButtonLink>
+    </div>
+  </Section>
+
+  <Section title="Who can apply" id="who">
+    <div class="prose-forest max-w-2xl">
+      <p>
+        The summer school is for PhD students and postdocs who work on forests and remote sensing, or are about to start.
+        We are looking for applicants with:
+      </p>
+      <ul>
+        <li>basic coding skills</li>
+        <li>basic knowledge of forests</li>
+        <li>fluent English</li>
+        <li>a strong motivation to take part</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section title="Fee" id="fee">
+    <div class="prose-forest max-w-2xl">
+      <p>
+        The fee will be roughly <strong>€300–400</strong>; details will follow. It covers participation in the summer
+        school, coffee breaks, lunch and social activities. We make no profit: the fee only covers costs.
+      </p>
+      <p>
+        <strong>Not included:</strong> accommodation and travel. Participants book their own hotel and train or flight.
+        See <a href="/practical/#hotels">hotel recommendations</a>.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="After you apply" id="selection">
+    <div class="prose-forest max-w-2xl">
+      <p>We will review all applications and get back to you by 29 January 2027.</p>
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,19 @@
+---
+// A page section: thick rule on top, heading in a left column, content on the right.
+interface Props {
+  title: string;
+  id?: string;
+  class?: string;
+}
+
+const { title, id, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-14', className]}>
+  <div class="grid gap-x-10 gap-y-5 border-t-2 border-forest-900 pt-6 md:grid-cols-[15rem_1fr]">
+    <h2 class="text-2xl leading-tight font-bold md:text-3xl">{title}</h2>
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

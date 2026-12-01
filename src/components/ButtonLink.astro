@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  variant?: 'dark' | 'light' | 'outline';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'dark', external = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'inline-block px-6 py-3 font-display font-bold no-underline transition-colors',
+    variant === 'dark' && 'bg-forest-900 text-white hover:bg-forest-700',
+    variant === 'light' && 'bg-mint-100 text-forest-900 hover:bg-white',
+    variant === 'outline' && 'border-2 border-forest-900 text-forest-900 hover:bg-forest-900 hover:text-white',
+    className,
+  ]}
+>
+  <slot />
+</a>

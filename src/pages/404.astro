@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import { nav } from '../data/site';
+---
+
+<Base title="Page not found" intro="This page doesn’t exist, or it has moved.">
+  <Section title="Where to next?">
+    <ul class="grid max-w-2xl gap-x-10 gap-y-3 sm:grid-cols-2">
+      {
+        nav.map(({ href, label }) => (
+          <li>
+            <a href={href} class="font-display text-lg font-bold text-forest-900 hover:text-forest-700">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ButtonLink href="/" class="mt-8">Back to the home page</ButtonLink>
+  </Section>
+</Base>
