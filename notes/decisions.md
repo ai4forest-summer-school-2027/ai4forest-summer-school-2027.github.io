@@ -33,3 +33,4 @@
 - **Theme colours dropped again:** all talks and blocks use the same mint as the other blocks. The theme only shows as "Theme: …" under the day name (Tue, Wed, Thu).
 - **Application form (2026-12-01):** very minimal. Name, email, institution (no country), research topic in 2–3 sentences, "Why do you want to attend?", checkbox to bring a poster, checkbox to pay the fee. Every participant must bring a poster to the Tuesday poster session.
 - **Application form link:** https://forms.gle/mhH25w1giBDNwyV17 (real Google Form, replaces the google.com placeholder).
+- **Poster on the Apply page:** "Who can apply" now says every participant brings a poster and presents it on Tuesday evening.
