@@ -10,8 +10,7 @@ export const site = {
   description:
     'A five-day summer school in Paris on AI and Earth observation for mapping the world’s forests, tree by tree. 10–14 May 2027.',
 
-  // Placeholder until the Google Form exists.
-  applicationFormUrl: 'https://www.google.com',
+  applicationFormUrl: 'https://forms.gle/mhH25w1giBDNwyV17',
   deadlineLabel: '17 January 2027, 23:59 Paris time (CET)',
   deadlineShort: '17 January 2027',
 

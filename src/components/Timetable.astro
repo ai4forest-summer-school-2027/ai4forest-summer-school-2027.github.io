@@ -1,9 +1,10 @@
 ---
-import { DAY_END, DAY_START, schedule, toMinutes, type Block } from '../data/schedule';
+import { DAY_END, DAY_START, schedule, toMinutes, type Block, type Day } from '../data/schedule';
 
 const dayStart = toMinutes(DAY_START);
 const dayEnd = toMinutes(DAY_END);
 const span = dayEnd - dayStart;
+const gridHeight = `${(span / 60) * 6}rem`; // 6rem per hour
 
 const hours: string[] = [];
 for (let m = Math.ceil(dayStart / 60) * 60; m <= dayEnd; m += 60) {
@@ -12,23 +13,49 @@ for (let m = Math.ceil(dayStart / 60) * 60; m <= dayEnd; m += 60) {
 
 const pct = (time: string) => ((toMinutes(time) - dayStart) / span) * 100;
 const blockStyle = (b: Block) => `top:${pct(b.start)}%;height:${pct(b.end) - pct(b.start)}%`;
+const isShort = (b: Block) => toMinutes(b.end) - toMinutes(b.start) <= 30;
+
+// Breaks are quiet, social blocks dark, everything else the standard mint block.
+const tone = (b: Block) =>
+  b.kind === 'break'
+    ? 'border-mint-200 bg-mint-50 text-ink-soft'
+    : b.kind === 'social'
+      ? 'border-forest-500 bg-forest-800 text-white'
+      : 'border-forest-700 bg-mint-100';
+const soft = (b: Block) => (b.kind === 'social' ? 'text-mint-200' : 'text-ink-soft');
+
+// A break that falls inside a theme block is drawn on top of it, inset so the
+// theme block's left edge stays visible.
+const themeAround = (day: Day, b: Block) =>
+  b.kind === 'break'
+    ? day.blocks.find(
+        (t) => t.kind === 'theme' && toMinutes(t.start) <= toMinutes(b.start) && toMinutes(b.end) <= toMinutes(t.end),
+      )
+    : undefined;
+const breaksInside = (day: Day, t: Block) => day.blocks.filter((b) => themeAround(day, b) === t);
+const hasEvening = schedule.some((d) => d.evening);
 ---
 
 <!-- Desktop: week grid with a time axis -->
 <div class="hidden md:block">
-  <div class="grid grid-cols-[3.5rem_repeat(5,minmax(0,1fr))] gap-x-2">
+  <div class="grid grid-cols-[3.5rem_repeat(5,minmax(0,1fr))] gap-x-3">
     <div></div>
     {
       schedule.map((day) => (
         <div class="border-b-2 border-forest-900 pb-2">
           <p class="font-display font-bold">{day.weekday}</p>
           <p class="text-sm text-ink-soft">{day.date}</p>
+          {day.theme && (
+            <p class="mt-2 text-xs leading-snug text-ink-soft">
+              Theme: <span class="font-bold text-forest-900">{day.theme}</span>
+            </p>
+          )}
         </div>
       ))
     }
 
     <!-- time axis -->
-    <div class="relative h-[36rem]">
+    <div class="relative" style={`height:${gridHeight}`}>
       {
         hours.map((h) => (
           <span class="absolute right-2 -translate-y-1/2 text-xs text-ink-soft tabular-nums" style={`top:${pct(h)}%`}>
@@ -40,24 +67,62 @@ const blockStyle = (b: Block) => `top:${pct(b.start)}%;height:${pct(b.end) - pct
 
     {
       schedule.map((day) => (
-        <div class="relative mt-0 h-[36rem]">
+        <div class="relative" style={`height:${gridHeight}`}>
           {hours.map((h) => (
             <div class="absolute inset-x-0 border-t border-mint-200" style={`top:${pct(h)}%`} />
           ))}
-          {day.blocks.map((b) => (
-            <div
-              class="absolute inset-x-0 flex flex-col overflow-hidden border-l-4 border-forest-700 bg-mint-100 p-3"
-              style={blockStyle(b)}
-            >
-              <span class="text-xs text-ink-soft tabular-nums">
-                {b.start}–{b.end}
-              </span>
-              <span class="mt-1 font-display font-bold leading-snug">{b.title}</span>
-              {b.speaker && <span class="mt-1 text-sm text-ink-soft">{b.speaker}</span>}
-            </div>
-          ))}
+          {day.blocks.map((b) =>
+            isShort(b) ? (
+              <div
+                class:list={[
+                  'absolute right-0 flex items-center overflow-hidden border-l-4 px-2 text-xs',
+                  themeAround(day, b) ? 'left-1' : 'left-0',
+                  tone(b),
+                ]}
+                style={blockStyle(b)}
+                title={`${b.start}–${b.end} ${b.title}`}
+              >
+                {b.title}
+              </div>
+            ) : (
+              <div
+                class:list={['absolute inset-x-0 flex flex-col overflow-hidden border-l-4 p-2.5', tone(b)]}
+                style={blockStyle(b)}
+              >
+                <span class:list={['text-xs tabular-nums', soft(b)]}>
+                  {b.start}–{b.end}
+                </span>
+                <span class="mt-0.5 font-display text-sm leading-snug font-bold hyphens-auto">
+                  {b.title}
+                </span>
+                {b.speaker && <span class:list={['mt-0.5 text-sm', soft(b)]}>{b.speaker}</span>}
+                {b.note && <span class:list={['mt-0.5 text-xs', soft(b)]}>{b.note}</span>}
+              </div>
+            ),
+          )}
         </div>
       ))
+    }
+
+    {
+      hasEvening && (
+        <>
+          <div class="pt-3 pr-2 text-right text-xs text-ink-soft">Evening</div>
+          {schedule.map((day) => (
+            <div class="mt-2">
+              {day.evening && (
+                <div class="h-full border-l-4 border-forest-500 bg-forest-800 p-2.5 text-white">
+                  {day.evening.time && <span class="block text-xs text-mint-200">{day.evening.time}</span>}
+                  <span class="mt-0.5 block font-display text-sm leading-snug font-bold hyphens-auto">
+                    {day.evening.title}
+                  </span>
+                  {day.evening.note && <span class="mt-0.5 block text-xs text-mint-200">{day.evening.note}</span>}
+                </div>
+              )}
+            </div>
+          ))}
+        </>
+      )
     }
   </div>
 </div>
@@ -70,18 +135,38 @@ const blockStyle = (b: Block) => `top:${pct(b.start)}%;height:${pct(b.end) - pct
         <h3 class="border-b-2 border-forest-900 pb-1 text-xl font-bold">
           {day.weekday} <span class="font-normal text-ink-soft">{day.date}</span>
         </h3>
+        {day.theme && (
+          <p class="mt-2 text-sm text-ink-soft">
+            Theme: <span class="font-bold text-forest-900">{day.theme}</span>
+          </p>
+        )}
         <ul class="mt-3 space-y-2">
-          {day.blocks.map((b) => (
-            <li class="flex gap-4 border-l-4 border-forest-700 bg-mint-100 p-3">
-              <span class="w-24 shrink-0 text-sm text-ink-soft tabular-nums">
+          {day.blocks.filter((b) => !themeAround(day, b)).map((b) => (
+            <li class:list={['flex gap-4 border-l-4 p-3', tone(b), b.kind === 'break' && 'py-1.5 text-sm']}>
+              <span class:list={['w-24 shrink-0 text-sm tabular-nums', soft(b)]}>
                 {b.start}–{b.end}
               </span>
               <span>
-                <span class="font-display font-bold">{b.title}</span>
-                {b.speaker && <span class="block text-sm text-ink-soft">{b.speaker}</span>}
+                <span class:list={[b.kind !== 'break' && 'font-display font-bold']}>{b.title}</span>
+                {b.speaker && <span class:list={['block text-sm', soft(b)]}>{b.speaker}</span>}
+                {b.note && <span class:list={['block text-sm', soft(b)]}>{b.note}</span>}
+                {breaksInside(day, b).map((br) => (
+                  <span class:list={['block text-sm', soft(b)]}>
+                    {br.title} {br.start}–{br.end}
+                  </span>
+                ))}
               </span>
             </li>
           ))}
+          {day.evening && (
+            <li class="flex gap-4 border-l-4 border-forest-500 bg-forest-800 p-3 text-white">
+              <span class="w-24 shrink-0 text-sm text-mint-200">{day.evening.time ?? 'Evening'}</span>
+              <span>
+                <span class="font-display font-bold">{day.evening.title}</span>
+                {day.evening.note && <span class="block text-sm text-mint-200">{day.evening.note}</span>}
+              </span>
+            </li>
+          )}
         </ul>
       </div>
     ))

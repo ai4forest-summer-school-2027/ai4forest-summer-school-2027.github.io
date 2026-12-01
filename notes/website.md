@@ -7,7 +7,7 @@ Last updated 2026-12-01. Live at https://ai4forest-summer-school-2027.github.io/
 | Page | URL | What's on it |
 |---|---|---|
 | Home | `/` | Photo banner with "Apply now" (links to `/apply/`, not the form); facts strip (When / Where / Apply by 17 January 2027, 23:59 CET); About; six topics; speaker preview; "Join us in Paris" box |
-| Program | `/program/` | "The detailed schedule will be published soon." Timetable Mon 10 – Fri 14 May with one "temp blocker" 09:00–17:00 per day; topics |
+| Program | `/program/` | "A preliminary schedule: times, invited speakers and details may still change." Full-width timetable Mon 10 – Fri 14 May (09:00–17:30, breaks shown lighter, social blocks dark, "Theme: …" under Tuesday, Wednesday and Thursday) with an "Evening" row below; topics |
 | Speakers | `/speakers/` | Philippe Ciais, Fabian Gieseke (with photos), two "To be announced" cards |
 | Apply | `/apply/` | Deadline, button to the application form, who can apply, fee, after you apply |
 | Practical info | `/practical/` | Venue (TBA), getting there, hotels (TBA), FAQ, contact (TBA) |
@@ -18,15 +18,14 @@ Links shared on social media/chat show `public/og-image.jpg` (banner photo + tit
 
 ## Placeholders still live
 
-- **Application form link:** `applicationFormUrl` in `src/data/site.ts` is `https://www.google.com`. Jan chose to deploy with it anyway.
 - **Contact email:** `contactEmail` in `src/data/site.ts` is `null`, so the footer and Practical info say "coming soon".
-- **Schedule:** "temp blocker" blocks in `src/data/schedule.ts`.
+- **Schedule:** the week structure is real (see [program.md](program.md)), but the exact times are a proposal and the three invited talks say "To be announced".
 - **Venue and hotels:** "to be announced" text in `src/pages/practical.astro`.
 - **Banner photo credit:** `heroPhoto` in `src/data/site.ts` is empty, so no credit line shows on the banner (only "Header photo from Unsplash" in the footer). The photographer is unknown: the photo was downloaded by its image id `photo-1542273917363-3b1817f69a2d` and web searches didn't find the author. Once filled in, the banner shows "Picture from {author} on Unsplash" linked to the photo page, and the footer line can go.
 
 ## To do before the site is "finished"
 
-- Real Google Form link and contact email.
+- Contact email.
 - Data protection office (datenschutz@uni-muenster.de) to check the privacy text on `/legal/` (legal basis, how long application data is kept).
 - Fabian Gieseke to agree to being named on `/legal/` with phone and email.
 - Speaker photos: permission from both speakers, ideally larger/current photos (see [speakers.md](speakers.md)). Affiliations to confirm.
