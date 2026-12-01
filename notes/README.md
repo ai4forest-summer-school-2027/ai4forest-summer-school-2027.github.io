@@ -8,7 +8,7 @@ These are planning notes only. Nothing in this folder is built into the site; As
 | [event.md](event.md) | Confirmed facts: dates, place, application, fee |
 | [program.md](program.md) | Topics and schedule brainstorm |
 | [speakers.md](speakers.md) | Invited speakers |
-| [website.md](website.md) | What the website needs, page ideas |
+| [website.md](website.md) | **Start here:** current state of the website, placeholders still live, to-dos |
 | [decisions.md](decisions.md) | Decision log (what we decided, when, and why) |
 | [open-questions.md](open-questions.md) | Things still to find out |
 

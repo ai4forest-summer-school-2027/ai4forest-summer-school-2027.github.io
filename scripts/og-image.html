@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Source for public/og-image.jpg (the preview image shown when the site is shared).
+  Regenerate after changing the title, dates or deadline (run from the repo root, macOS):
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+    --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 \
+    --virtual-time-budget=4000 --screenshot=/tmp/og.png "file://$PWD/scripts/og-image.html"
+  sips -s format jpeg -s formatOptions 82 /tmp/og.png --out public/og-image.jpg
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('../src/assets/fonts/archivo-latin-wdth-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        font-family: Archivo, sans-serif;
+        font-stretch: 125%;
+        color: #fff;
+        background: #112b1f url('../src/assets/hero-forest.jpg') center 62% / cover;
+      }
+      body::before { content: ''; position: absolute; inset: 0; background: rgba(17, 43, 31, 0.62); }
+      .in { position: absolute; left: 80px; right: 80px; bottom: 72px; }
+      .k { font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(216, 243, 220, 0.92); font-weight: 500; }
+      h1 { margin: 22px 0 0; font-size: 104px; line-height: 0.95; font-weight: 800; letter-spacing: -0.02em; }
+      .d { margin-top: 34px; display: inline-block; background: #d8f3dc; color: #112b1f; font-weight: 700; font-size: 26px; padding: 14px 26px; }
+    </style>
+  </head>
+  <body>
+    <div class="in">
+      <div class="k">Paris · 10–14 May 2027</div>
+      <h1>AI4Forest<br />Summer School</h1>
+      <div class="d">Apply by 17 January 2027</div>
+    </div>
+  </body>
+</html>

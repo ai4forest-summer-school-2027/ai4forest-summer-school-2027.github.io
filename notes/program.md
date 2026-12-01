@@ -26,4 +26,6 @@ Ideas for the daily format (proposal, nothing agreed):
 - Poster session or lightning talks by participants (a common reason people apply)
 - Social event / dinner, e.g. mid-week
 
+The website currently shows one "temp blocker" (09:00–17:00) per day; see website.md.
+
 Still unknown: whether there are hands-on sessions (and so whether participants need laptops, GPUs or cloud credits), and the daily start and end times.
