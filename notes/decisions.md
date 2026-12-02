@@ -34,3 +34,9 @@
 - **Application form (2026-12-01):** very minimal. Name, email, institution (no country), research topic in 2–3 sentences, "Why do you want to attend?", checkbox to bring a poster, checkbox to pay the fee. Every participant must bring a poster to the Tuesday poster session.
 - **Application form link:** https://forms.gle/mhH25w1giBDNwyV17 (real Google Form, replaces the google.com placeholder).
 - **Poster on the Apply page:** "Who can apply" now says every participant brings a poster and presents it on Tuesday evening.
+
+## 2026-12-02
+
+- **No speaker names on the site for now (from Jan):** Philippe Ciais and Fabian Gieseke removed from the Speakers page, the home page preview and the timetable. All talks say "To be announced"; Tuesday's first talk is "Opening talk", Wednesday's "Invited talk". Their photos stay in `src/assets/speakers/` for later.
+- **Schedule marked as tentative:** the Program page heading is "Tentative schedule", with "This schedule is tentative: times, sessions and speakers may still change."
+- **Friday:** the panel note is now just "The future of the field" (no "Then departure").

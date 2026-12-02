@@ -48,7 +48,7 @@ export const schedule: Day[] = [
     date: '11 May',
     theme: 'Large-scale forest mapping',
     blocks: [
-      { start: '09:30', end: '10:30', title: 'Why forests matter', speaker: 'Philippe Ciais', kind: 'lecture' },
+      { start: '09:30', end: '10:30', title: 'Opening talk', speaker: 'To be announced', kind: 'lecture' },
       coffee('10:30', '11:00'),
       { start: '11:00', end: '12:00', title: 'Invited talk', speaker: 'To be announced', kind: 'lecture' },
       lunch('12:00', '13:30'),
@@ -62,7 +62,7 @@ export const schedule: Day[] = [
     date: '12 May',
     theme: 'Deep learning and foundation models',
     blocks: [
-      { start: '09:30', end: '10:30', title: 'Talk', speaker: 'Fabian Gieseke', kind: 'lecture' },
+      { start: '09:30', end: '10:30', title: 'Invited talk', speaker: 'To be announced', kind: 'lecture' },
       coffee('10:30', '11:00'),
       { start: '11:00', end: '12:00', title: 'Invited talk', speaker: 'To be announced', kind: 'lecture' },
       lunch('12:00', '13:30'),
@@ -89,7 +89,7 @@ export const schedule: Day[] = [
     blocks: [
       { start: '09:30', end: '10:30', title: 'Invited talk', speaker: 'To be announced', kind: 'lecture' },
       coffee('10:30', '11:00'),
-      { start: '11:00', end: '12:30', title: 'Panel discussion', note: 'The future of the field. Then departure', kind: 'other' },
+      { start: '11:00', end: '12:30', title: 'Panel discussion', note: 'The future of the field', kind: 'other' },
     ],
   },
 ];
