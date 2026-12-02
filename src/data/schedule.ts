@@ -55,7 +55,7 @@ export const schedule: Day[] = [
       { start: '13:30', end: '17:00', title: 'Large-scale forest mapping', note: 'Theme block', kind: 'theme' },
       coffee('15:00', '15:30'),
     ],
-    evening: { time: 'from 17:30', title: 'Poster session' },
+    evening: { time: 'from 17:30', title: 'Poster session', note: 'Everyone shows a simple poster of their work' },
   },
   {
     weekday: 'Wednesday',

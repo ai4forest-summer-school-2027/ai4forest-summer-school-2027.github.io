@@ -9,7 +9,7 @@ Last updated 2026-12-02. Live at https://ai4forest-summer-school-2027.github.io/
 | Home | `/` | Photo banner with "Apply now" (links to `/apply/`, not the form); facts strip (When / Where / Apply by 17 January 2027, 23:59 CET); About; six topics; speaker preview; "Join us in Paris" box |
 | Program | `/program/` | Heading "Tentative schedule", then "This schedule is tentative: times, sessions and speakers may still change." Full-width timetable Mon 10 – Fri 14 May (09:00–17:30, breaks shown lighter, social blocks dark, "Theme: …" under Tuesday, Wednesday and Thursday) with an "Evening" row below; topics |
 | Speakers | `/speakers/` | No names yet: "The list of invited speakers will be announced soon." and four "To be announced" cards (same on the home page preview) |
-| Apply | `/apply/` | Deadline, button to the application form, who can apply (incl. "every participant brings a poster"), fee, after you apply |
+| Apply | `/apply/` | Deadline, button to the application form, who can apply (incl. "every participant brings a poster", which can be simple: a draft or an old poster is fine, the point is getting to know each other's work), fee, after you apply |
 | Practical info | `/practical/` | Venue (TBA), getting there, hotels (TBA), FAQ, contact (TBA) |
 | Legal notice & privacy | `/legal/` | Impressum (University of Münster + Fabian Gieseke) and a draft privacy notice; linked from the footer only |
 | 404 | `/404.html` | "Page not found" with links to all pages |

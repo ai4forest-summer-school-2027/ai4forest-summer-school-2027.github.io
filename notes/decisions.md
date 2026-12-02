@@ -40,3 +40,4 @@
 - **No speaker names on the site for now (from Jan):** Philippe Ciais and Fabian Gieseke removed from the Speakers page, the home page preview and the timetable. All talks say "To be announced"; Tuesday's first talk is "Opening talk", Wednesday's "Invited talk". Their photos stay in `src/assets/speakers/` for later.
 - **Schedule marked as tentative:** the Program page heading is "Tentative schedule", with "This schedule is tentative: times, sessions and speakers may still change."
 - **Friday:** the panel note is now just "The future of the field" (no "Then departure").
+- **Posters can be simple (from Jan):** the Apply page now says "It can be simple: a draft or a poster you have shown before is fine. The point is that everyone gets to know what the others are working on." The Tuesday poster session in the timetable has the note "Everyone shows a simple poster of their work".
