@@ -1,5 +1,11 @@
 // Event facts used across the site. Source: notes/event.md.
 
+import ens from '../assets/partners/ens.jpg';
+import lsce from '../assets/partners/lsce.jpg';
+import tum from '../assets/partners/tum.png';
+import muenster from '../assets/partners/muenster.png';
+import zib from '../assets/partners/zib.png';
+
 export const site = {
   name: 'AI4Forest Summer School 2027',
   shortName: 'AI4Forest Summer School',
@@ -14,6 +20,8 @@ export const site = {
   deadlineLabel: '17 January 2027, 23:59 Paris time (CET)',
   deadlineShort: '17 January 2027',
 
+  projectUrl: 'https://ai4forest.eu/',
+
   contactEmail: null as string | null, // to be decided
 
   // Credit for the banner photo (src/assets/hero-forest.jpg, Unsplash
@@ -24,6 +32,15 @@ export const site = {
     url: null as string | null, // the photo's page, e.g. 'https://unsplash.com/photos/…'
   },
 };
+
+// AI4Forest partner institutions, logos and links as on https://ai4forest.eu/.
+export const partners = [
+  { name: 'École normale supérieure (ENS), Paris', url: 'https://www.ens.psl.eu/', logo: ens },
+  { name: 'Laboratoire des Sciences du Climat et de l’Environnement (LSCE)', url: 'https://www.lsce.ipsl.fr/', logo: lsce },
+  { name: 'Technical University of Munich (TUM)', url: 'https://www.ls.tum.de/en/ls/home/', logo: tum },
+  { name: 'University of Münster', url: 'https://www.uni-muenster.de/en/', logo: muenster },
+  { name: 'Zuse Institute Berlin (ZIB)', url: 'https://www.zib.de/', logo: zib },
+];
 
 export const nav = [
   { href: '/', label: 'Home' },

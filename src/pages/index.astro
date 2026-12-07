@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import SpeakerCard from '../components/SpeakerCard.astro';
 import ButtonLink from '../components/ButtonLink.astro';
-import { site, topics } from '../data/site';
+import { Image } from 'astro:assets';
+import { partners, site, topics } from '../data/site';
 import { speakers, placeholderCount } from '../data/speakers';
 
 const facts = [
@@ -42,7 +43,7 @@ const previewPlaceholders = Math.max(0, Math.min(4, placeholderCount) - previewS
         and species, at continental scale. This summer school teaches how, from the people building these maps.
       </p>
       <p>
-        The school is part of AI4Forest, a French–German research project that brings together
+        The school is part of <a href={site.projectUrl}>AI4Forest</a>, a French–German research project that brings together
         experts in AI, applied mathematics, computer science, remote sensing and climate science.
       </p>
     </div>
@@ -73,6 +74,27 @@ const previewPlaceholders = Math.max(0, Math.min(4, placeholderCount) - previewS
       {Array.from({ length: previewPlaceholders }, () => <SpeakerCard />)}
     </div>
     <ButtonLink href="/speakers/" variant="outline" class="mt-8">All speakers</ButtonLink>
+  </Section>
+
+  <Section title="Partner institutions" id="partners">
+    <p class="max-w-2xl text-lg text-ink-soft">
+      The research institutes in <a href={site.projectUrl} class="font-semibold text-forest-700 underline hover:text-forest-900">AI4Forest</a>.
+    </p>
+    <ul class="mt-6 grid grid-cols-2 border-t border-l border-mint-200 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        partners.map((p) => (
+          <li class="border-r border-b border-mint-200">
+            <a
+              href={p.url}
+              class="flex h-32 items-center justify-center bg-white p-5 transition-colors hover:bg-mint-50"
+              title={p.name}
+            >
+              <Image src={p.logo} alt={p.name} widths={[200, 400]} sizes="200px" class="max-h-full w-auto max-w-full object-contain" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
   <!-- Closing call to action -->

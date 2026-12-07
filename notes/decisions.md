@@ -41,3 +41,8 @@
 - **Schedule marked as tentative:** the Program page heading is "Tentative schedule", with "This schedule is tentative: times, sessions and speakers may still change."
 - **Friday:** the panel note is now just "The future of the field" (no "Then departure").
 - **Posters can be simple (from Jan):** the Apply page now says "It can be simple: a draft or a poster you have shown before is fine. The point is that everyone gets to know what the others are working on." The Tuesday poster session in the timetable has the note "Everyone shows a simple poster of their work".
+
+## 2026-12-07
+
+- **AI4Forest linked (from Jan):** "AI4Forest" in the About text and the footer line links to https://ai4forest.eu/ (`site.projectUrl`). The banner title and the menu name stay unlinked.
+- **Partner logos (from Jan):** new "Partner institutions" section on the home page, after Speakers, with the five research institutes from ai4forest.eu: ENS, LSCE, TUM, University of Münster, ZIB. Logos copied from ai4forest.eu into `src/assets/partners/` (the Münster one trimmed of white space), each linking to the institute's website. List in `partners` in `src/data/site.ts`. The funders shown on ai4forest.eu (ANR, BMFTR, DLR, VDI/VDE-IT) are not included.
